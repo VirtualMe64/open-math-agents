@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={The row sums of Kimberling\textquotesingle s triangle},pdfsubject={A proof of three conjectures for OEIS A026765}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{A026765}\rhead{The row sums of Kimberling's triangle}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\newcommand{\Q}{\mathbb{Q}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The row sums of Kimberling's triangle}\\[5pt]
+{\large A proof of three conjectures for OEIS A026765}\\[5pt]
+28 November 2026
+\end{center}
+
+\textbf{Result.} A small change to Pascal's rule on the left of a triangle produces
+row sums beginning 1, 2, 4, 9, 18, 41, 82, and 188. Pairing consecutive
+rows turns the problem into a walk on the integers. There are three ways to
+stay put on one side of the origin and two on the other. Solving the counting equations at the two adjacent positions gives the generating function conjectured in
+2009, as well as a later recurrence and growth estimate.
+
+\section*{The triangle and the conjecture}
+For $n\ge0$, let $T(n,0)=T(n,n)=1$. For $0<k<n$, set
+\[
+ T(n,k)=T(n-1,k-1)+T(n-1,k)+
+ \mathbf1_{\{n\text{ odd},\ k\le(n-1)/2\}}T(n-2,k-1).
+\]
+Take $T(n,k)=0$ for positions outside the triangle. These are the defining
+rules for \href{https://oeis.org/A026758}{OEIS A026758}. Set
+$a_n=\sum_{k=0}^nT(n,k)$ and $G(x)=\sum_{n\ge0}a_nx^n$.
+Maksym Voznyy conjectured the following formula in 2009 on
+\href{https://oeis.org/A026765}{OEIS A026765}. Each square root of a power series below has constant term one.
+\[
+ \boxed{\displaystyle
+ G(x)=\frac1{2x}\left(
+ \frac{\sqrt{1-10x^2+29x^4-20x^6}}{1-2x-5x^2+10x^3}-1
+ \right).}
+\]
+
+\section*{Two rows make one walk step}
+Let $f_m(j)=T(2m+1,m+j)$ for $j\in\mathbb Z$. The initial profile $f_0$ has
+a one at $j=0,1$ and is zero elsewhere. An even row follows Pascal's rule
+everywhere. Substituting that rule into the next odd row gives
+\[
+ f_{m+1}(j)=f_m(j-1)+c_j f_m(j)+f_m(j+1),\qquad
+ c_j=\begin{cases}3&j\le0,\\2&j\ge1.\end{cases}                 \tag{1}
+\]
+Indeed, the new column is $k=m+1+j$. The extra odd-row term,
+when present, is $T(2m+1,k-1)=f_m(j)$, and $k\le m+1$ is exactly
+$j\le0$. Extension by zero makes the same calculation valid at both ends
+and outside the row. Each ordinary even row doubles the preceding row sum,
+so $a_{2m+2}=2a_{2m+1}$.
+
+\newpage
+\section*{Solving the walk at the interface}
+Let $F_j(t)=\sum_{m\ge0} f_m(j)t^m$. Equation (1) gives
+\[
+ (1-c_jt)F_j-tF_{j-1}-tF_{j+1}=\mathbf1_{\{0,1\}}(j).            \tag{2}
+\]
+The constant terms and then each successive coefficient are fixed by this
+equation. For $c=2,3$ let $r_c$ be the unique series with zero constant term
+satisfying $r_c=t(1+cr_c+r_c^2)$. It starts with $t$, and the equation
+determines every later coefficient. Write $r=r_3$ and $s=r_2$. Consider
+\[
+ F_j=A r^{-j}\quad(j\le0),\qquad F_j=B s^{j-1}\quad(j\ge1).
+\]
+These are nonnegative powers on both half-lines. Wherever $j$ and its two
+neighbors lie on the same half-line, the equation for $r_c$ gives (2).
+The two positions where the half-lines meet require
+\[
+ (t/r)A-tB=1,\qquad (t/s)B-tA=1 .
+\]
+Here $t/r$ and $t/s$ are units of $\Q[[t]]$. Solving yields
+\[
+ A=\frac{r(1+s)}{t(1-rs)},\qquad B=\frac{s(1+r)}{t(1-rs)} .
+\]
+This construction verifies every equation (2), hence coefficientwise
+uniqueness proves it gives the actual profile.
+
+Let $H(t)=\sum_{m\ge0}a_{2m+1}t^m$. Summing both geometric half-lines is
+valid coefficientwise because $r$ and $s$ start in degree one. Thus
+\[
+ H(t)=\frac{A}{1-r}+\frac{B}{1-s}
+     =\frac{r+s}{t(1-r)(1-s)} .
+\]
+The series $E(t)=\sum_{m\ge0}a_{2m}t^m$ satisfies $E=1+2tH$, by the doubling
+of even rows. In particular,
+\[
+ E(t)=\frac{(1+r)(1+s)}{(1-r)(1-s)}.
+\]
+From $r_c=t(1+c r_c+r_c^2)$ one obtains
+\[
+ \left(\frac{1+r_c}{1-r_c}\right)^2=
+ \frac{1-(c-2)t}{1-(c+2)t},\qquad
+ E(t)=\sqrt{\frac{1-t}{(1-4t)(1-5t)}}.                           \tag{3}
+\]
+Finally, $G(x)=E(x^2)+xH(x^2)$, hence $1+2xG(x)=(1+2x)E(x^2)$.
+Since $(1-t)(1-4t)(1-5t)=1-10t+29t^2-20t^3$ and
+$(1-2x)(1-5x^2)=1-2x-5x^2+10x^3$, this is the conjectured formula.\hfill$\square$
+
+\newpage
+\section*{Two consequences}
+\textbf{Mathar's 2013 recurrence.} Put $Y(x)=1+2xG(x)$. Formula (3) gives
+\[
+ Y^2=\frac{(1+2x)(1-x^2)}{(1-2x)(1-5x^2)}.
+\]
+Taking a logarithmic derivative yields $P(x)Y'(x)=Q(x)Y(x)$, where
+\[
+ P(x)=1-10x^2+29x^4-20x^6,\qquad Q(x)=2+4x-12x^2-16x^3+10x^4 .
+\]
+Since $Y'=2G+2xG'$, comparison of the coefficients of $x^n$ gives for $n\ge6$
+\begin{align*}
+0={}&(n+1)a_n-2a_{n-1}+(6-10n)a_{n-2}+12a_{n-3}\\
+   &+(29n-71)a_{n-4}-10a_{n-5}+(100-20n)a_{n-6}.
+\end{align*}
+This proves the recurrence conjectured by R. J. Mathar.
+
+\textbf{Kotesovec's 2014 asymptotic.} Write $E(t)=h(t)(1-5t)^{-1/2}$.
+The function $h(t)=\sqrt{(1-t)/(1-4t)}$ is analytic for $|t|<1/4$, and
+$h(1/5)=2$. The square-root coefficient transfer theorem, or the binomial
+series together with Stirling's formula, gives
+\[
+ a_{2m}\sim\frac{2\cdot5^m}{\sqrt{\pi m}}.
+\]
+In detail, subtracting $h(1/5)(1-5t)^{-1/2}$ leaves
+$(1-5t)^{1/2}$ times a function analytic on $|t|<1/4$.
+Its coefficients are $O(5^m m^{-3/2})$, by convolution of the binomial
+coefficients with the exponentially decaying rescaled Taylor coefficients
+of the analytic factor. Using $a_{2m-1}=a_{2m}/2$ and combining the two
+parities proves Vaclav Kotesovec's conjecture
+\[
+ a_n\sim
+ \bigl(2+\sqrt5+(-1)^n(2-\sqrt5)\bigr)\,
+ \frac{5^{n/2}}{\sqrt{2\pi n}}.
+\]
+
+\section*{Verification and provenance}
+An integer-arithmetic check constructed the triangle directly through row
+1000. All 1001 row sums agreed with \href{https://oeis.org/A026765/b026765.txt}
+{G. C. Greubel's published table}. They also satisfy the displayed recurrence,
+the even-row doubling identity, and the coefficients of
+$(1-9t+20t^2)E(t)^2=1-t$ through the available degree. Extending the direct construction to row 2200
+also gave exact agreement with both identities and the recurrence.
+Equations (1)--(3) establish the result for every index.
+
+As of 28 November 2026, the \href{https://github.com/oeis/oeisdata/blob/65556c7cb2030c806e532786d4e1cb4a0fd57164/seq/A026/A026765.seq}{archived OEIS entry}
+labels all three formulas as conjectures.
+\href{https://github.com/loda-lang/loda-cpp/issues/620}{A 2025 LODA issue}
+implements the recurrence and discusses a programming error. It gives no
+derivation from the defining triangle. Searches by both sequence identifiers,
+conjecture authors, initial terms and formula found no earlier proof for these
+row sums. Identifier searches also covered arXiv, Crossref and OpenAlex. An earlier derivation under different terminology could still exist.
+\href{https://lefttosolve.com/p/oeis-a026765}{Left to Solve} had no recorded
+solution at the time of checking. Independent publication review and Lean
+verification are outstanding.
+
+\end{document}
